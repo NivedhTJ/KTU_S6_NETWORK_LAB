@@ -30,7 +30,7 @@ int main()
 
     while (1)
     {
-        printf("Client: ");
+        printf("\nClient: ");
         fgets(buffer, BUFFER_SIZE, stdin);
 
         sendto(

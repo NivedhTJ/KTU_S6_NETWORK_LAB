@@ -6,6 +6,19 @@
 
 #define BUFFER_SIZE 256
 
+void reverse(char *str)
+{
+    int i = 0, j = strlen(str) - 1;
+    while (i < j)
+    {
+        char temp = str[i];
+        str[i] = str[j];
+        str[j] = temp;
+        i++;
+        j--;
+    }
+}
+
 int main()
 {
     char buffer[BUFFER_SIZE];
@@ -26,7 +39,7 @@ int main()
     server_address.sin_port = htons(PORT);
     server_address.sin_addr.s_addr = INADDR_ANY;
 
-    bind(sockfd, (struct sockaddr *)&server_address, sizeof(server_address))
+    bind(sockfd, (struct sockaddr *)&server_address, sizeof(server_address));
 
     printf("UDP Server started...\n");
 
@@ -55,8 +68,9 @@ int main()
             break;
         }
 
-        printf("Server: ");
-        fgets(buffer, BUFFER_SIZE, stdin);
+        
+        reverse(buffer);
+        printf("Server:%s\n",buffer);
 
         sendto(
             sockfd,

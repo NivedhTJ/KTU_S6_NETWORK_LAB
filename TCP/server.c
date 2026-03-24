@@ -44,8 +44,28 @@ int main()
         }
 
         printf("Client: %s", BUFFER);
-        printf("Server: ");
-        fgets(BUFFER, BUFFER_SIZE, stdin);
+
+        int i = 0, j = strlen(BUFFER) - 1;
+        if (BUFFER[j] == '\n')
+            j--;
+
+        int flag = 1;
+        while (i < j)
+        {
+            if (BUFFER[i] != BUFFER[j])
+            {
+                flag = 0;
+                break;
+            }
+            i++;
+            j--;
+        }
+
+        if (flag)
+            strcpy(BUFFER, "Palindrome\n");
+        else
+            strcpy(BUFFER, "Not Palindrome\n");
+        printf("Server:%s", BUFFER);
 
         send(newsockfd, BUFFER, strlen(BUFFER), 0);
 

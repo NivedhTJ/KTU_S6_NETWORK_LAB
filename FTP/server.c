@@ -17,11 +17,7 @@ int main()
     int addrlen = sizeof(address);
     char buffer[BUFFER_SIZE] = {0};
 
-    if ((server_fd = socket(AF_INET, SOCK_STREAM, 0)) == 0)
-    {
-        perror("Socket failed");
-        exit(EXIT_FAILURE);
-    }
+    server_fd = socket(AF_INET, SOCK_STREAM, 0);
 
     setsockopt(server_fd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));
 
@@ -29,25 +25,13 @@ int main()
     address.sin_addr.s_addr = INADDR_ANY;
     address.sin_port = htons(port);
 
-    if (bind(server_fd, (struct sockaddr *)&address, sizeof(address)) < 0)
-    {
-        perror("Bind failed");
-        exit(EXIT_FAILURE);
-    }
+    bind(server_fd, (struct sockaddr *)&address, sizeof(address));
 
-    if (listen(server_fd, 3) < 0)
-    {
-        perror("Listen");
-        exit(EXIT_FAILURE);
-    }
+    listen(server_fd, 3);
 
     printf("Server listening on port %d...\n", port);
 
-    if ((new_socket = accept(server_fd, (struct sockaddr *)&address, (socklen_t *)&addrlen)) < 0)
-    {
-        perror("Accept");
-        exit(EXIT_FAILURE);
-    }
+    new_socket = accept(server_fd, (struct sockaddr *)&address, (socklen_t *)&addrlen);
 
     // Receive filename from client
     read(new_socket, buffer, BUFFER_SIZE);

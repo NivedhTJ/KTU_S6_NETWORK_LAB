@@ -15,7 +15,7 @@ int main(){
     char filename[BUFFER_SIZE];
     char buffer[BUFFER_SIZE] = {0};
 
-    (sock = socket(AF_INET, SOCK_STREAM, 0)) < 0)
+    sock = socket(AF_INET, SOCK_STREAM, 0);
 
     serv_addr.sin_family = AF_INET;
     serv_addr.sin_port = htons(port);

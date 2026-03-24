@@ -6,56 +6,44 @@
 
 #define BUFFER_SIZE 1024
 
-int main()
-{
+int main() {
     int port;
-    printf("Enter port address: ");
+    printf("Enter port: ");
     scanf("%d", &port);
-    int server_fd, new_socket;
+
+    int server_fd = socket(AF_INET, SOCK_STREAM, 0);
+
     struct sockaddr_in address;
-    int opt = 1;
-    int addrlen = sizeof(address);
-    char buffer[BUFFER_SIZE] = {0};
-
-    server_fd = socket(AF_INET, SOCK_STREAM, 0);
-
-    setsockopt(server_fd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));
-
     address.sin_family = AF_INET;
     address.sin_addr.s_addr = INADDR_ANY;
     address.sin_port = htons(port);
 
-    bind(server_fd, (struct sockaddr *)&address, sizeof(address));
+    bind(server_fd, (struct sockaddr*)&address, sizeof(address));
+    listen(server_fd, 1);
 
-    listen(server_fd, 3);
+    printf("Waiting for client...\n");
 
-    printf("Server listening on port %d...\n", port);
+    int client_socket = accept(server_fd, NULL, NULL);
 
-    new_socket = accept(server_fd, (struct sockaddr *)&address, (socklen_t *)&addrlen);
+    char filename[BUFFER_SIZE];
+    read(client_socket, filename, BUFFER_SIZE);
 
-    // Receive filename from client
-    read(new_socket, buffer, BUFFER_SIZE);
-    printf("Client requested file: %s\n", buffer);
+    FILE *fp = fopen(filename, "rb");
 
-    FILE *fp = fopen(buffer, "rb");
-    if (fp == NULL)
-    {
-        printf("File not found.\n");
-        send(new_socket, "NOT_FOUND", 9, 0);
-    }
-    else
-    {
-        // Send file data
-        int bytes_read;
-        while ((bytes_read = fread(buffer, 1, BUFFER_SIZE, fp)) > 0)
-        {
-            send(new_socket, buffer, bytes_read, 0);
+    if (fp == NULL) {
+        send(client_socket, "NOT_FOUND", 9, 0);
+    } else {
+        char buffer[BUFFER_SIZE];
+        int n;
+
+        while ((n = fread(buffer, 1, BUFFER_SIZE, fp)) > 0) {
+            send(client_socket, buffer, n, 0);
         }
-        printf("File sent successfully.\n");
+
         fclose(fp);
     }
 
-    close(new_socket);
+    close(client_socket);
     close(server_fd);
     return 0;
 }

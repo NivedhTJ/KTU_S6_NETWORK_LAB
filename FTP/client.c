@@ -6,60 +6,51 @@
 
 #define BUFFER_SIZE 1024
 
-int main(){
+int main() {
     int port;
-    printf("Enter port address: ");
+    printf("Enter port: ");
     scanf("%d", &port);
-    struct sockaddr_in serv_addr;
-    char filename[BUFFER_SIZE];
-    char buffer[BUFFER_SIZE] = {0};
 
     int sock = socket(AF_INET, SOCK_STREAM, 0);
 
+    struct sockaddr_in serv_addr;
     serv_addr.sin_family = AF_INET;
     serv_addr.sin_port = htons(port);
-
-    // Convert IPv4 and IPv6 addresses from text to binary form
     inet_pton(AF_INET, "127.0.0.1", &serv_addr.sin_addr);
 
-    connect(sock, (struct sockaddr *)&serv_addr, sizeof(serv_addr));
-    
-    printf("Enter the file name to request: ");
+    connect(sock, (struct sockaddr*)&serv_addr, sizeof(serv_addr));
+
+    char filename[BUFFER_SIZE];
+    printf("Enter filename: ");
     scanf("%s", filename);
+
     send(sock, filename, strlen(filename), 0);
 
-    // Generate unique filename
-    char target_name[BUFFER_SIZE + 20];
-    sprintf(target_name, "received_%s", filename);
-    
-    int counter = 1;
-    char temp_name[BUFFER_SIZE + 30];
-    strcpy(temp_name, target_name);
+    char save_name[BUFFER_SIZE + 20];
+    sprintf(save_name, "received_%s", filename);
 
-    // Check if file exists; if so, rename to received_filename(1).txt etc.
-    while (access(temp_name, F_OK) == 0) {
-        sprintf(temp_name, "received_%d_%s", counter++, filename);
+    int count = 1;
+    while (access(save_name, F_OK) == 0) {
+        sprintf(save_name, "received_%d_%s", count++, filename);
     }
 
-    FILE *fp = fopen(temp_name, "wb");
-    int bytes_received;
-    int total_bytes = 0;
+    FILE *fp = fopen(save_name, "wb");
 
-    while ((bytes_received = recv(sock, buffer, BUFFER_SIZE, 0)) > 0) {
+    char buffer[BUFFER_SIZE];
+    int n;
+
+    while ((n = recv(sock, buffer, BUFFER_SIZE, 0)) > 0) {
         if (strcmp(buffer, "NOT_FOUND") == 0) {
-            printf("Error: File not found on server.\n");
+            printf("File not found on server\n");
             fclose(fp);
-            remove(temp_name);
+            remove(save_name);
             return 1;
         }
-        fwrite(buffer, 1, bytes_received, fp);
-        total_bytes += bytes_received;
+        fwrite(buffer, 1, n, fp);
     }
 
-    if (total_bytes > 0) {
-        printf("File saved as: %s\n", temp_name);
-    }
-    
+    printf("File saved as: %s\n", save_name);
+
     fclose(fp);
     close(sock);
     return 0;

@@ -21,9 +21,9 @@ int main(){
     serv_addr.sin_port = htons(port);
 
     // Convert IPv4 and IPv6 addresses from text to binary form
-    inet_pton(AF_INET, "127.0.0.1", &serv_addr.sin_addr)
+    inet_pton(AF_INET, "127.0.0.1", &serv_addr.sin_addr);
 
-    connect(sock, (struct sockaddr *)&serv_addr, sizeof(serv_addr))
+    connect(sock, (struct sockaddr *)&serv_addr, sizeof(serv_addr));
     
     printf("Enter the file name to request: ");
     scanf("%s", filename);

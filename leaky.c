@@ -3,9 +3,7 @@
 int main()
 {
     int bucket_size, output_rate, n;
-    int packet[50];
-    int i = 0, clock = 0;
-    int bucket_content = 0;
+    int i = 0, clock = 0, bucket_content = 0;
     int before_add, after_add;
 
     // Input section
@@ -17,6 +15,8 @@ int main()
 
     printf("Enter the number of packets: ");
     scanf("%d", &n);
+
+    int packet[n];
 
     for (i = 0; i < n; i++)
     {

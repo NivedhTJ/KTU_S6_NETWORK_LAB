@@ -57,7 +57,7 @@ int main()
     // Print Header Row
     for (i = 0; i < nodes; i++)
         printf("   R%d", i + 1);
-    printf("\n  +");
+
     for (i = 0; i < nodes; i++)
         printf("-----");
 
@@ -72,9 +72,6 @@ int main()
                 printf(" %3d ", rt[i].dist[j]);
         }
     }
-    printf("\n  +");
-    for (i = 0; i < nodes; i++)
-        printf("-----");
 
     printf("\n\n");
     return 0;

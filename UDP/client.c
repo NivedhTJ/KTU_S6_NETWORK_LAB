@@ -9,12 +9,11 @@
 int main()
 {
     char buffer[BUFFER_SIZE];
-    int sockfd;
     int PORT;
 
     struct sockaddr_in server_address;
 
-    sockfd = socket(AF_INET, SOCK_DGRAM, 0);
+    int sockfd = socket(AF_INET, SOCK_DGRAM, 0);
 
     printf("Enter server port number: ");
     scanf("%d", &PORT);

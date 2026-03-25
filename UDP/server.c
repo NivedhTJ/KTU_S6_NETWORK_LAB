@@ -9,6 +9,10 @@
 void reverse(char *str)
 {
     int i = 0, j = strlen(str) - 1;
+    if (str[j] == '\n')
+    {
+        j--;
+    }
     while (i < j)
     {
         char temp = str[i];
@@ -68,9 +72,8 @@ int main()
             break;
         }
 
-        
         reverse(buffer);
-        printf("Server:%s\n",buffer);
+        printf("Server:%s\n", buffer);
 
         sendto(
             sockfd,
@@ -78,7 +81,7 @@ int main()
             strlen(buffer),
             0,
             (struct sockaddr *)&client_address,
-            addr_size);
+            &addr_size);
 
         if (strncmp(buffer, "quit", 4) == 0)
         {
